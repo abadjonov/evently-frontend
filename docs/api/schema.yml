@@ -1,0 +1,1258 @@
+openapi: 3.0.3
+info:
+  title: Evently API
+  version: 1.0.0
+  description: Tadbirlarni boshqarish platformasi REST API
+paths:
+  /api/v1/auth/login/:
+    post:
+      operationId: v1_auth_login_create
+      description: Email va parol orqali `access` va `refresh` JWT tokenlarini qaytaradi.
+      summary: Tizimga kirish (JWT token olish)
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+            examples:
+              LoginMisoli:
+                value:
+                  email: aziz@example.com
+                  password: StrongPass123!
+                summary: Login misoli
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/v1/auth/me/:
+    get:
+      operationId: v1_auth_me_retrieve
+      description: Avtorizatsiyadan o'tgan foydalanuvchi o'z profil ma'lumotlarini
+        oladi.
+      summary: Joriy foydalanuvchi profilini ko'rish
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '401':
+          description: Token berilmagan yoki yaroqsiz
+    patch:
+      operationId: v1_auth_me_partial_update
+      description: Foydalanuvchi o'zining `first_name`, `last_name` va `phone_number`
+        maydonlarini yangilashi mumkin (`email` va `role` o'zgarmaydi).
+      summary: Joriy foydalanuvchi profilini tahrirlash
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMe'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMe'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMe'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          description: Validatsiya xatosi
+        '401':
+          description: Token berilmagan yoki yaroqsiz
+  /api/v1/auth/register/:
+    post:
+      operationId: v1_auth_register_create
+      description: Email va parol orqali ro'yxatdan o'tish. Yangi foydalanuvchiga
+        har doim 'user' roli beriladi.
+      summary: Yangi foydalanuvchi ro'yxatdan o'tishi
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+            examples:
+              Ro'yxatdanO'tishMisoli:
+                value:
+                  email: aziz@example.com
+                  password: StrongPass123!
+                  password_confirm: StrongPass123!
+                  first_name: Aziz
+                  last_name: Karimov
+                  phone_number: '+998901234567'
+                summary: Ro'yxatdan o'tish misoli
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+              examples:
+                MuvaffaqiyatliRo'yxatdanO'tish:
+                  value:
+                    id: 7
+                    email: aziz@example.com
+                    first_name: Aziz
+                    last_name: Karimov
+                    phone_number: '+998901234567'
+                    role: user
+                  summary: Muvaffaqiyatli ro'yxatdan o'tish
+          description: ''
+        '400':
+          description: Validatsiya xatosi
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: v1_auth_token_refresh_create
+      description: Yaroqli `refresh` token yordamida yangi `access` token oladi.
+      summary: Access tokenni yangilash
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/events/:
+    get:
+      operationId: v1_events_list
+      description: Barcha tadbirlar ro'yxatini sahifalangan (10 tadan) holda qaytaradi.
+      summary: Tadbirlar ro'yxati
+      parameters:
+      - in: query
+        name: event_type
+        schema:
+          type: string
+          enum:
+          - masterclass
+          - seminar
+          - training
+        description: Tadbir turi bo'yicha filter (`seminar`, `masterclass`, `training`).
+      - in: query
+        name: ordering
+        schema:
+          type: string
+          enum:
+          - -created_at
+          - -start_at
+          - created_at
+          - start_at
+        description: Saralash maydoni (`start_at`, `-start_at`, `created_at`).
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Sahifa raqami (sahifada 10 ta tadbir).
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: '`title` va `description` bo''yicha qidiruv.'
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - closed
+          - open
+        description: Tadbir holati bo'yicha filter (`open`, `closed`).
+      - in: query
+        name: upcoming
+        schema:
+          type: boolean
+        description: '`true` bo''lsa faqat hali boshlanmagan (`start_at > hozir`)
+          tadbirlar.'
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventListList'
+          description: ''
+    post:
+      operationId: v1_events_create
+      description: Faqat `role='admin'` foydalanuvchilar yangi tadbir yarata oladi.
+        `start_at` kelajakda va `end_at > start_at` bo'lishi shart.
+      summary: Yangi tadbir yaratish (faqat Admin)
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventDetail'
+            examples:
+              TadbirYaratishMisoli:
+                value:
+                  title: Django REST Framework asoslari
+                  description: API yaratish bo'yicha amaliy master-klass. Noutbuk
+                    olib keling.
+                  event_type: masterclass
+                  location: IT Park, 3-qavat, 301-xona
+                  start_at: '2026-12-05T14:00:00+05:00'
+                  end_at: '2026-12-05T17:00:00+05:00'
+                  capacity: 30
+                summary: Tadbir yaratish misoli
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EventDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventDetail'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+          description: ''
+        '400':
+          description: Validatsiya xatosi
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '403':
+          description: Faqat admin uchun ruxsat etilgan
+  /api/v1/events/{id}/:
+    get:
+      operationId: v1_events_retrieve
+      description: ID bo'yicha tadbirning barcha ma'lumotlarini qaytaradi.
+      summary: Tadbir haqida batafsil ma'lumot
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+          description: ''
+        '404':
+          description: Tadbir topilmadi
+    patch:
+      operationId: v1_events_partial_update
+      description: Faqat admin tadbir ma'lumotlarini `PATCH` orqali yangilay oladi.
+      summary: Tadbirni qisman tahrirlash (faqat Admin)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEventDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEventDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEventDetail'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessError'
+              examples:
+                JoylarSoniFaolQatnashuvchilardanKam:
+                  value:
+                    detail: Joylar soni hozirgi qatnashuvchilar sonidan kam bo'lishi
+                      mumkin emas.
+                    code: capacity_too_low
+                  summary: Joylar soni faol qatnashuvchilardan kam
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '403':
+          description: Faqat admin uchun ruxsat etilgan
+        '404':
+          description: Tadbir topilmadi
+    delete:
+      operationId: v1_events_destroy
+      description: Faqat admin tadbirni o'chira oladi.
+      summary: Tadbirni o'chirish (faqat Admin)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Tadbir muvaffaqiyatli o'chirildi
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '403':
+          description: Faqat admin uchun ruxsat etilgan
+        '404':
+          description: Tadbir topilmadi
+  /api/v1/events/{id}/close/:
+    post:
+      operationId: v1_events_close_create
+      description: Faqat admin tadbir holatini `closed` qilib yopa oladi.
+      summary: Tadbirni yopish (faqat Admin)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetail'
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '403':
+          description: Faqat admin uchun ruxsat etilgan
+        '404':
+          description: Tadbir topilmadi
+  /api/v1/events/{id}/participants/:
+    get:
+      operationId: v1_events_participants_list
+      description: Faqat admin tadbirga faol (`active`) yozilgan qatnashuvchilarni
+        ko'ra oladi.
+      summary: Tadbir qatnashuvchilari ro'yxati (faqat Admin)
+      parameters:
+      - in: query
+        name: event_type
+        schema:
+          type: string
+          enum:
+          - masterclass
+          - seminar
+          - training
+        description: |-
+          * `seminar` - Seminar
+          * `masterclass` - Masterclass
+          * `training` - Training
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - closed
+          - open
+        description: |-
+          * `open` - Open
+          * `closed` - Closed
+      - in: query
+        name: upcoming
+        schema:
+          type: boolean
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedParticipantList'
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '403':
+          description: Faqat admin uchun ruxsat etilgan
+        '404':
+          description: Tadbir topilmadi
+  /api/v1/events/{id}/register/:
+    post:
+      operationId: v1_events_register_create
+      description: 'Avtorizatsiyadan o''tgan foydalanuvchini tadbirga ro''yxatdan
+        o''tkazadi. Xato kodlari: `event_closed`, `event_started`, `already_registered`,
+        `event_full`.'
+      summary: Tadbirga yozilish
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - registrations
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registration'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessError'
+              examples:
+                TadbirYopilgan:
+                  value:
+                    detail: Tadbir yopilgan.
+                    code: event_closed
+                  summary: Tadbir yopilgan
+                TadbirBoshlangan:
+                  value:
+                    detail: Tadbir allaqachon boshlangan.
+                    code: event_started
+                  summary: Tadbir boshlangan
+                AllaqachonYozilgan:
+                  value:
+                    detail: Siz bu tadbirga allaqachon yozilgansiz.
+                    code: already_registered
+                  summary: Allaqachon yozilgan
+                JoyQolmagan:
+                  value:
+                    detail: Bo'sh joy qolmagan.
+                    code: event_full
+                  summary: Joy qolmagan
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '404':
+          description: Tadbir topilmadi
+  /api/v1/events/{id}/unregister/:
+    post:
+      operationId: v1_events_unregister_create
+      description: 'Avtorizatsiyadan o''tgan foydalanuvchining tadbirdagi faol yozilishini
+        bekor qiladi. Xato kodlari: `not_registered`, `event_started`.'
+      summary: Tadbirdan chiqish (ro'yxatdan chiqish)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this event.
+        required: true
+      tags:
+      - registrations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registration'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessError'
+              examples:
+                Yozilmagan:
+                  value:
+                    detail: Siz bu tadbirga yozilmagansiz.
+                    code: not_registered
+                TadbirBoshlangan:
+                  value:
+                    detail: Tadbir allaqachon boshlangan.
+                    code: event_started
+                  summary: Tadbir boshlangan
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+        '404':
+          description: Tadbir topilmadi
+  /api/v1/me/registrations/:
+    get:
+      operationId: v1_me_registrations_list
+      description: Joriy foydalanuvchining faqat o'z ro'yxatdan o'tishlarini qaytaradi
+        (BR-10).
+      summary: O'zim yozilgan tadbirlar ro'yxati
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - active
+          - cancelled
+        description: Ro'yxatdan o'tish holati bo'yicha filter (`active`, `cancelled`).
+      tags:
+      - registrations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMyRegistrationList'
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+  /api/v1/telegram/confirm/:
+    post:
+      operationId: v1_telegram_confirm_create
+      description: Bot `/start <token>` buyrug'idan olingan token va `chat_id` ni
+        yuboradi. Backend `telegram_chat_id` ni saqlaydi va bir martalik tokenni o'chiradi.
+      summary: Telegram hisobini tasdiqlash (faqat Bot)
+      parameters:
+      - in: header
+        name: X-Bot-Secret
+        schema:
+          type: string
+        description: Bot va backend o'rtasidagi maxfiy kalit.
+        required: true
+      tags:
+      - telegram
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TelegramConfirm'
+            examples:
+              TelegramBog'lashniTasdiqlash:
+                value:
+                  token: Xk3pQ9vT2mLw8aR1
+                  chat_id: 123456789
+                summary: Telegram bog'lashni tasdiqlash
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TelegramConfirm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TelegramConfirm'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TelegramConfirmResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessError'
+              examples:
+                YaroqsizToken:
+                  value:
+                    detail: Bog'lash tokeni yaroqsiz yoki eskirgan.
+                    code: invalid_token
+                  summary: Yaroqsiz token
+          description: ''
+        '403':
+          description: X-Bot-Secret noto'g'ri yoki yuborilmagan
+  /api/v1/telegram/link/:
+    post:
+      operationId: v1_telegram_link_create
+      description: Joriy foydalanuvchi uchun tasodifiy bog'lash tokenini yaratib saqlaydi
+        va Telegram botga o'tish havolasini qaytaradi.
+      summary: Telegram hisobini bog'lash havolasini olish
+      tags:
+      - telegram
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TelegramLink'
+              examples:
+                TelegramBog'lashHavolasi:
+                  value:
+                    link: https://t.me/EventlyBot?start=Xk3pQ9vT2mLw8aR1
+                  summary: Telegram bog'lash havolasi
+          description: ''
+        '401':
+          description: Avtorizatsiya talab qilinadi
+components:
+  schemas:
+    BusinessError:
+      type: object
+      properties:
+        detail:
+          type: string
+        code:
+          type: string
+      required:
+      - code
+      - detail
+    EventBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - location
+      - start_at
+      - title
+    EventDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        event_type:
+          $ref: '#/components/schemas/EventTypeEnum'
+        location:
+          type: string
+          maxLength: 255
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        capacity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        registered_count:
+          type: integer
+          readOnly: true
+          default: 0
+        available_seats:
+          type: integer
+          nullable: true
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EventStatusEnum'
+          readOnly: true
+        is_finished:
+          type: boolean
+          readOnly: true
+        is_registered:
+          type: boolean
+          readOnly: true
+          default: false
+        created_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - available_seats
+      - created_at
+      - created_by
+      - description
+      - end_at
+      - event_type
+      - id
+      - is_finished
+      - is_registered
+      - location
+      - registered_count
+      - start_at
+      - status
+      - title
+      - updated_at
+    EventList:
+      type: object
+      description: Ro'yxat endpointi uchun qisqa serializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        event_type:
+          allOf:
+          - $ref: '#/components/schemas/EventTypeEnum'
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+        start_at:
+          type: string
+          format: date-time
+          readOnly: true
+        capacity:
+          type: integer
+          readOnly: true
+          nullable: true
+        registered_count:
+          type: integer
+          readOnly: true
+          default: 0
+        available_seats:
+          type: integer
+          nullable: true
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EventStatusEnum'
+          readOnly: true
+        is_finished:
+          type: boolean
+          readOnly: true
+        is_registered:
+          type: boolean
+          readOnly: true
+          default: false
+      required:
+      - available_seats
+      - capacity
+      - event_type
+      - id
+      - is_finished
+      - is_registered
+      - location
+      - registered_count
+      - start_at
+      - status
+      - title
+    EventStatusEnum:
+      enum:
+      - open
+      - closed
+      type: string
+      description: |-
+        * `open` - Open
+        * `closed` - Closed
+    EventTypeEnum:
+      enum:
+      - seminar
+      - masterclass
+      - training
+      type: string
+      description: |-
+        * `seminar` - Seminar
+        * `masterclass` - Masterclass
+        * `training` - Training
+    Me:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        phone_number:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+      required:
+      - email
+      - id
+      - role
+    MyRegistration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event:
+          allOf:
+          - $ref: '#/components/schemas/EventBrief'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RegistrationStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - cancelled_at
+      - created_at
+      - event
+      - id
+      - status
+    PaginatedEventListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventList'
+    PaginatedMyRegistrationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MyRegistration'
+    PaginatedParticipantList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+    Participant:
+      type: object
+      properties:
+        registration_id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        phone_number:
+          type: string
+          readOnly: true
+        registered_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - email
+      - full_name
+      - phone_number
+      - registered_at
+      - registration_id
+      - user_id
+    PatchedEventDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        event_type:
+          $ref: '#/components/schemas/EventTypeEnum'
+        location:
+          type: string
+          maxLength: 255
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        capacity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        registered_count:
+          type: integer
+          readOnly: true
+          default: 0
+        available_seats:
+          type: integer
+          nullable: true
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EventStatusEnum'
+          readOnly: true
+        is_finished:
+          type: boolean
+          readOnly: true
+        is_registered:
+          type: boolean
+          readOnly: true
+          default: false
+        created_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedMe:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        phone_number:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+    Register:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        phone_number:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+      required:
+      - email
+      - id
+      - password
+      - password_confirm
+      - role
+    Registration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event:
+          allOf:
+          - $ref: '#/components/schemas/EventBrief'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RegistrationStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - event
+      - id
+      - status
+    RegistrationStatusEnum:
+      enum:
+      - active
+      - cancelled
+      type: string
+      description: |-
+        * `active` - Active
+        * `cancelled` - Cancelled
+    RoleEnum:
+      enum:
+      - admin
+      - user
+      type: string
+      description: |-
+        * `admin` - Admin
+        * `user` - User
+    TelegramConfirm:
+      type: object
+      properties:
+        token:
+          type: string
+          maxLength: 64
+        chat_id:
+          type: integer
+      required:
+      - chat_id
+      - token
+    TelegramConfirmResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+      required:
+      - detail
+      - email
+    TelegramLink:
+      type: object
+      properties:
+        link:
+          type: string
+          format: uri
+          readOnly: true
+      required:
+      - link
+    TokenObtainPair:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - email
+      - password
+      - refresh
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: auth
+  description: Ro'yxatdan o'tish, JWT login va profil boshqaruvi
+- name: events
+  description: Tadbirlar ro'yxati, CRUD, yopish va qatnashuvchilar
+- name: registrations
+  description: Tadbirga yozilish, chiqish va mening tadbirlarim
+- name: telegram
+  description: Telegram hisobini bog'lash va bot tasdiqlash

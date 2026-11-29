@@ -1,0 +1,7 @@
+- Nomlar inglizcha, izohlar o'zbekcha, faqat "nima uchun" ni tushuntirsin.
+- Komponent 150 qatordan oshmasin, katta bo'lsa bo'l.
+- API so'rovlari komponent ichida emas, src/api/ da bo'lsin.
+- Backend manzili kodga yozilmasin: .env dan o'qilsin ([VITE_API_URL]).
+- Yangi kutubxona qo'shishdan oldin menga so'ra.
+- So'ralmagan fayllarni o'zgartirma va o'chirma.
+- Yozgan kodingni qisqa tushuntir: men uni himoyada tushuntirishim kerak.
