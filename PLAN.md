@@ -107,7 +107,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 2-kun — `day-02-api-auth`: API qatlami va autentifikatsiya
 
-- [ ] feat: schema.yml asosida TypeScript tiplari (`EventList`, `EventDetail`, `Me`, `Registration`, `MyRegistration`, `Participant`, `Paginated<T>`, `BusinessError`, enum'lar)
+- [x] feat: schema.yml asosida TypeScript tiplari (`EventList`, `EventDetail`, `Me`, `Registration`, `MyRegistration`, `Participant`, `Paginated<T>`, `BusinessError`, enum'lar)
 - [ ] feat: tokenlarni `localStorage` da saqlash utiliti
 - [ ] feat: axios klienti (`baseURL` `VITE_API_URL` dan, `Authorization: Bearer` header)
 - [ ] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
