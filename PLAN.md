@@ -107,15 +107,15 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 2-kun — `day-02-api-auth`: API qatlami va autentifikatsiya
 
-- [ ] feat: schema.yml asosida TypeScript tiplari (`EventList`, `EventDetail`, `Me`, `Registration`, `MyRegistration`, `Participant`, `Paginated<T>`, `BusinessError`, enum'lar)
-- [ ] feat: tokenlarni `localStorage` da saqlash utiliti
-- [ ] feat: axios klienti (`baseURL` `VITE_API_URL` dan, `Authorization: Bearer` header)
-- [ ] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
-- [ ] feat: backend xatolarini bir ko'rinishga keltiruvchi parser (biznes, maydon, 401, 403, 404, tarmoq)
-- [ ] test: xato parseri va token utiliti uchun testlar
-- [ ] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
-- [ ] feat: auth API funksiyalari (`login`, `register`, `getMe`, `updateMe`)
-- [ ] feat: `AuthContext` (joriy user, `login`, `logout`, `isAdmin`, sahifa ochilganda `/auth/me/` orqali tiklash)
+- [x] feat: schema.yml asosida TypeScript tiplari (`EventList`, `EventDetail`, `Me`, `Registration`, `MyRegistration`, `Participant`, `Paginated<T>`, `BusinessError`, enum'lar)
+- [x] feat: tokenlarni `localStorage` da saqlash utiliti
+- [x] feat: axios klienti (`baseURL` `VITE_API_URL` dan, `Authorization: Bearer` header)
+- [x] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
+- [x] feat: backend xatolarini bir ko'rinishga keltiruvchi parser (biznes, maydon, 401, 403, 404, tarmoq)
+- [x] test: xato parseri va token utiliti uchun testlar
+- [x] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
+- [x] feat: auth API funksiyalari (`login`, `register`, `getMe`, `updateMe`)
+- [x] feat: `AuthContext` (joriy user, `login`, `logout`, `isAdmin`, sahifa ochilganda `/auth/me/` orqali tiklash)
 
 **Kun yakuni:** UI hali yo'q, lekin API qatlami testlar bilan tayyor.
 
