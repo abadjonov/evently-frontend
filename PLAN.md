@@ -95,7 +95,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 ## 1-kun — `day-01-setup`: loyiha poydevori
 
 - [x] chore: Vite + React + TypeScript loyihasini yaratish
-- [ ] chore: Tailwind CSS ni ulash va asosiy stillarni sozlash
+- [x] chore: Tailwind CSS ni ulash va asosiy stillarni sozlash
 - [ ] chore: react-router-dom va axios kutubxonalarini o'rnatish
 - [ ] chore: Vitest, React Testing Library va jsdom ni sozlash, `npm test` skripti va namuna test
 - [ ] chore: `.env.example` (`VITE_API_URL`) qo'shish va `.env` ni `.gitignore` ga kiritish
