@@ -113,7 +113,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
 - [x] feat: backend xatolarini bir ko'rinishga keltiruvchi parser (biznes, maydon, 401, 403, 404, tarmoq)
 - [x] test: xato parseri va token utiliti uchun testlar
-- [ ] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
+- [x] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
 - [ ] feat: auth API funksiyalari (`login`, `register`, `getMe`, `updateMe`)
 - [ ] feat: `AuthContext` (joriy user, `login`, `logout`, `isAdmin`, sahifa ochilganda `/auth/me/` orqali tiklash)
 
