@@ -115,7 +115,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] test: xato parseri va token utiliti uchun testlar
 - [x] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
 - [x] feat: auth API funksiyalari (`login`, `register`, `getMe`, `updateMe`)
-- [ ] feat: `AuthContext` (joriy user, `login`, `logout`, `isAdmin`, sahifa ochilganda `/auth/me/` orqali tiklash)
+- [x] feat: `AuthContext` (joriy user, `login`, `logout`, `isAdmin`, sahifa ochilganda `/auth/me/` orqali tiklash)
 
 **Kun yakuni:** UI hali yo'q, lekin API qatlami testlar bilan tayyor.
 

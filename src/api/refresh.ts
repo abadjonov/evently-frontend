@@ -8,7 +8,7 @@ type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean }
 // Login noto'g'ri parolda ham 401 qaytaradi; uni refresh qilsak foydalanuvchi xatoni ko'rmay qoladi
 const SKIP_URLS = ['/auth/login/', '/auth/token/refresh/']
 
-function redirectToLogin(): void {
+export function redirectToLogin(): void {
   if (window.location.pathname === '/login') return
   const next = window.location.pathname + window.location.search
   window.location.assign(`/login?next=${encodeURIComponent(next)}`)
