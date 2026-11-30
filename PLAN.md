@@ -94,14 +94,14 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 1-kun — `day-01-setup`: loyiha poydevori
 
-- [ ] chore: Vite + React + TypeScript loyihasini yaratish
-- [ ] chore: Tailwind CSS ni ulash va asosiy stillarni sozlash
-- [ ] chore: react-router-dom va axios kutubxonalarini o'rnatish
-- [ ] chore: Vitest, React Testing Library va jsdom ni sozlash, `npm test` skripti va namuna test
-- [ ] chore: `.env.example` (`VITE_API_URL`) qo'shish va `.env` ni `.gitignore` ga kiritish
-- [ ] chore: papkalar tuzilmasini yaratish (`src/api`, `pages`, `components`, `hooks`, `utils`, `types`, `context`)
-- [ ] docs: `01-project.md` ga stack'ni, `05-git.md` ga ruff/pytest o'rniga lint/build/test ni yozish
-- [ ] docs: README ga o'rnatish va ishga tushirish yo'riqnomasini yozish
+- [x] chore: Vite + React + TypeScript loyihasini yaratish
+- [x] chore: Tailwind CSS ni ulash va asosiy stillarni sozlash
+- [x] chore: react-router-dom va axios kutubxonalarini o'rnatish
+- [x] chore: Vitest, React Testing Library va jsdom ni sozlash, `npm test` skripti va namuna test
+- [x] chore: `.env.example` (`VITE_API_URL`) qo'shish va `.env` ni `.gitignore` ga kiritish
+- [x] chore: papkalar tuzilmasini yaratish (`src/api`, `pages`, `components`, `hooks`, `utils`, `types`, `context`)
+- [x] docs: `01-project.md` ga stack'ni, `05-git.md` ga ruff/pytest o'rniga lint/build/test ni yozish
+- [x] docs: README ga o'rnatish va ishga tushirish yo'riqnomasini yozish
 
 **Kun yakuni:** `npm run dev` bo'sh sahifani ochadi; lint, build va test o'tadi; push va PR qilinadi.
 
