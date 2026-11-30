@@ -1,0 +1,40 @@
+# npm install orqali qayta o'rnatiladigan og'ir kutubxonalar
+node_modules/
+
+# Build va test qamrovi natijalari (koddan qayta hosil qilinadi)
+dist/
+dist-ssr/
+coverage/
+
+# Muhit o'zgaruvchilari va maxfiy ma'lumotlar (.env.example bundan mustasno)
+.env
+.env.*
+!.env.example
+
+# Paket menejerlari va tizim xato loglari
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Lokal AI vositalari plagini (.agent/ loyiha qoidalari esa repoda qoladi)
+.agents/
+
+# Tasodifan tushib qolishi mumkin bo'lgan lokal muhit va baza fayllari
+.venv/
+db.sqlite3
+
+# IDE va operatsion tizimning shaxsiy vaqtinchalik fayllari
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
