@@ -101,7 +101,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] chore: `.env.example` (`VITE_API_URL`) qo'shish va `.env` ni `.gitignore` ga kiritish
 - [x] chore: papkalar tuzilmasini yaratish (`src/api`, `pages`, `components`, `hooks`, `utils`, `types`, `context`)
 - [x] docs: `01-project.md` ga stack'ni, `05-git.md` ga ruff/pytest o'rniga lint/build/test ni yozish
-- [ ] docs: README ga o'rnatish va ishga tushirish yo'riqnomasini yozish
+- [x] docs: README ga o'rnatish va ishga tushirish yo'riqnomasini yozish
 
 **Kun yakuni:** `npm run dev` bo'sh sahifani ochadi; lint, build va test o'tadi; push va PR qilinadi.
 
