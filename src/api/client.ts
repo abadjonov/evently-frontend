@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { getAccessToken } from '../utils/tokenStorage'
+import { setupRefreshInterceptor } from './refresh'
 
 // Backend manzili faqat .env dan olinadi; oxiridagi "/" ni olib tashlaymiz, aks holda "//api" bo'lib qoladi
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
@@ -20,3 +21,6 @@ client.interceptors.request.use((config) => {
   }
   return config
 })
+
+// refresh.ts client'ni import qilmaydi, aksincha client uni ulaydi: aylanma import bo'lmasligi uchun
+setupRefreshInterceptor(client)

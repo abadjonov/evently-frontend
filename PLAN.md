@@ -110,7 +110,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: schema.yml asosida TypeScript tiplari (`EventList`, `EventDetail`, `Me`, `Registration`, `MyRegistration`, `Participant`, `Paginated<T>`, `BusinessError`, enum'lar)
 - [x] feat: tokenlarni `localStorage` da saqlash utiliti
 - [x] feat: axios klienti (`baseURL` `VITE_API_URL` dan, `Authorization: Bearer` header)
-- [ ] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
+- [x] feat: 401 bo'lganda refresh qiluvchi interceptor (parallel so'rovlar uchun bitta refresh; refresh ham tugasa logout va login'ga yo'naltirish)
 - [ ] feat: backend xatolarini bir ko'rinishga keltiruvchi parser (biznes, maydon, 401, 403, 404, tarmoq)
 - [ ] test: xato parseri va token utiliti uchun testlar
 - [ ] test: refresh interceptor uchun testlar (axios `vi.mock` bilan)
