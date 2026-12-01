@@ -5,7 +5,7 @@ import App from './App.tsx'
 import { AuthProvider } from './context/AuthProvider'
 
 describe('App', () => {
-  it('bosh sahifada tadbirlar sarlavhasini ko‘rsatadi', () => {
+  it('header va bosh sahifa sarlavhasini ko‘rsatadi', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AuthProvider>
@@ -14,6 +14,7 @@ describe('App', () => {
       </MemoryRouter>,
     )
 
+    expect(screen.getByRole('link', { name: 'Evently' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Tadbirlar' })).toBeInTheDocument()
   })
 })
