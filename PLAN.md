@@ -124,7 +124,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: marshrutlar jadvali va sahifa skeletlari
 - [x] feat: umumiy UI komponentlari (`Button`, `Input` maydon xatosi bilan, `Spinner`, `ErrorMessage`, `EmptyState`)
 - [x] feat: `Layout` va moslashuvchan header (mobil menyu, rolga qarab linklar, logout)
-- [ ] feat: `ProtectedRoute` (login'ga `next` bilan yo'naltirish) va `AdminRoute` (admin bo'lmasa `/403`)
+- [x] feat: `ProtectedRoute` (login'ga `next` bilan yo'naltirish) va `AdminRoute` (admin bo'lmasa `/403`)
 - [ ] feat: 404 va 403 sahifalari
 - [ ] feat: login sahifasi (xatolarni ko'rsatish, muvaffaqiyatdan keyin `next` ga qaytish)
 - [ ] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)

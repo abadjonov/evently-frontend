@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import * as authApi from '../api/auth'
 import { redirectToLogin, setAuthFailureHandler } from '../api/refresh'
 import type { LoginPayload, Me } from '../types/api'
@@ -15,16 +16,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(hasTokens)
   // useRef: o'zgarganda qayta render kerak emas, faqat handler ichida o'qiladi
   const isRestoringRef = useRef(false)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const locationRef = useRef(location)
+
+  useEffect(() => {
+    locationRef.current = location
+  }, [location])
 
   useEffect(() => {
     setAuthFailureHandler(() => {
       setUser(null)
       // Sahifa ochilganda eski sessiya topilsa, foydalanuvchi shunchaki mehmon bo'lib qoladi.
       // Aks holda eski tokeni bor odam tadbirlar ro'yxatini ochganda ham login'ga uloqtiriladi.
-      if (!isRestoringRef.current) redirectToLogin()
+      if (isRestoringRef.current) return
+      const current = locationRef.current
+      if (current.pathname === '/login') return
+      const next = current.pathname + current.search
+      // window.location o'rniga router orqali o'tamiz: sahifa to'liq qayta yuklanmaydi
+      navigate(`/login?next=${encodeURIComponent(next)}`, { replace: true })
     })
     return () => setAuthFailureHandler(redirectToLogin)
-  }, [])
+  }, [navigate])
 
   useEffect(() => {
     if (!hasTokens()) return
