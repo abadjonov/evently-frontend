@@ -127,7 +127,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: `ProtectedRoute` (login'ga `next` bilan yo'naltirish) va `AdminRoute` (admin bo'lmasa `/403`)
 - [x] feat: 404 va 403 sahifalari
 - [x] feat: login sahifasi (xatolarni ko'rsatish, muvaffaqiyatdan keyin `next` ga qaytish)
-- [ ] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)
+- [x] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)
 - [ ] test: login va ro'yxatdan o'tish formalari uchun testlar
 
 **Kun yakuni:** mehmon ro'yxatdan o'tadi, login qiladi, header'da ismi ko'rinadi, logout ishlaydi.
