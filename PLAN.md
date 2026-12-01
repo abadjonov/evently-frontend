@@ -135,7 +135,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 ## 4-kun — `day-04-events`: tadbirlar ro'yxati va tafsiloti
 
 - [x] feat: events API funksiyalari (`getEvents(params)`, `getEvent(id)`)
-- [ ] feat: sana formatlash va tadbir turi/holati nomlari uchun utilitlar
+- [x] feat: sana formatlash va tadbir turi/holati nomlari uchun utilitlar
 - [ ] test: sana va nom utilitlari uchun testlar
 - [ ] feat: `EventCard` komponenti (turi, sana, joy, bo'sh joylar, yopilgan/tugagan belgisi)
 - [ ] feat: `useDebounce` hook'i (qidiruv uchun)
