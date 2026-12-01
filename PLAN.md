@@ -128,7 +128,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: 404 va 403 sahifalari
 - [x] feat: login sahifasi (xatolarni ko'rsatish, muvaffaqiyatdan keyin `next` ga qaytish)
 - [x] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)
-- [ ] test: login va ro'yxatdan o'tish formalari uchun testlar
+- [x] test: login va ro'yxatdan o'tish formalari uchun testlar
 
 **Kun yakuni:** mehmon ro'yxatdan o'tadi, login qiladi, header'da ismi ko'rinadi, logout ishlaydi.
 
