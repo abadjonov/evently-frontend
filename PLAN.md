@@ -121,14 +121,14 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 3-kun — `day-03-auth-pages`: layout, marshrutlar, login va ro'yxatdan o'tish
 
-- [ ] feat: marshrutlar jadvali va sahifa skeletlari
-- [ ] feat: umumiy UI komponentlari (`Button`, `Input` maydon xatosi bilan, `Spinner`, `ErrorMessage`, `EmptyState`)
-- [ ] feat: `Layout` va moslashuvchan header (mobil menyu, rolga qarab linklar, logout)
-- [ ] feat: `ProtectedRoute` (login'ga `next` bilan yo'naltirish) va `AdminRoute` (admin bo'lmasa `/403`)
-- [ ] feat: 404 va 403 sahifalari
-- [ ] feat: login sahifasi (xatolarni ko'rsatish, muvaffaqiyatdan keyin `next` ga qaytish)
-- [ ] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)
-- [ ] test: login va ro'yxatdan o'tish formalari uchun testlar
+- [x] feat: marshrutlar jadvali va sahifa skeletlari
+- [x] feat: umumiy UI komponentlari (`Button`, `Input` maydon xatosi bilan, `Spinner`, `ErrorMessage`, `EmptyState`)
+- [x] feat: `Layout` va moslashuvchan header (mobil menyu, rolga qarab linklar, logout)
+- [x] feat: `ProtectedRoute` (login'ga `next` bilan yo'naltirish) va `AdminRoute` (admin bo'lmasa `/403`)
+- [x] feat: 404 va 403 sahifalari
+- [x] feat: login sahifasi (xatolarni ko'rsatish, muvaffaqiyatdan keyin `next` ga qaytish)
+- [x] feat: ro'yxatdan o'tish sahifasi (`password_confirm`, `+998XXXXXXXXX` ni tekshirish, backend maydon xatolari)
+- [x] test: login va ro'yxatdan o'tish formalari uchun testlar
 
 **Kun yakuni:** mehmon ro'yxatdan o'tadi, login qiladi, header'da ismi ko'rinadi, logout ishlaydi.
 
