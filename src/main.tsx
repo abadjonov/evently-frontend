@@ -4,13 +4,16 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 import { AuthProvider } from './context/AuthProvider'
+import { ToastProvider } from './context/ToastProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* AuthProvider ichida router hook'lari (useNavigate) ishlashi uchun BrowserRouter tashqarida */}
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <ToastProvider>
+          <App />
+        </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
