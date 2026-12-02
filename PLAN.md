@@ -139,7 +139,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] test: sana va nom utilitlari uchun testlar
 - [x] feat: `EventCard` komponenti (turi, sana, joy, bo'sh joylar, yopilgan/tugagan belgisi)
 - [x] feat: `useDebounce` hook'i (qidiruv uchun)
-- [ ] feat: filter paneli (qidiruv, turi, holati, faqat kelgusi, saralash), qiymatlar URL query'da saqlanadi
+- [x] feat: filter paneli (qidiruv, turi, holati, faqat kelgusi, saralash), qiymatlar URL query'da saqlanadi
 - [ ] feat: `Pagination` komponenti (`count`, `next`, `previous` asosida)
 - [ ] feat: tadbirlar ro'yxati sahifasi (yuklanish, xato, bo'sh holatlar)
 - [ ] feat: tadbir tafsiloti sahifasi (bo'sh joylar, `capacity = null` → "cheklanmagan", 404 holati)
