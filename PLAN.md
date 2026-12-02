@@ -134,15 +134,15 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 4-kun — `day-04-events`: tadbirlar ro'yxati va tafsiloti
 
-- [ ] feat: events API funksiyalari (`getEvents(params)`, `getEvent(id)`)
-- [ ] feat: sana formatlash va tadbir turi/holati nomlari uchun utilitlar
-- [ ] test: sana va nom utilitlari uchun testlar
-- [ ] feat: `EventCard` komponenti (turi, sana, joy, bo'sh joylar, yopilgan/tugagan belgisi)
-- [ ] feat: `useDebounce` hook'i (qidiruv uchun)
-- [ ] feat: filter paneli (qidiruv, turi, holati, faqat kelgusi, saralash), qiymatlar URL query'da saqlanadi
-- [ ] feat: `Pagination` komponenti (`count`, `next`, `previous` asosida)
-- [ ] feat: tadbirlar ro'yxati sahifasi (yuklanish, xato, bo'sh holatlar)
-- [ ] feat: tadbir tafsiloti sahifasi (bo'sh joylar, `capacity = null` → "cheklanmagan", 404 holati)
+- [x] feat: events API funksiyalari (`getEvents(params)`, `getEvent(id)`)
+- [x] feat: sana formatlash va tadbir turi/holati nomlari uchun utilitlar
+- [x] test: sana va nom utilitlari uchun testlar
+- [x] feat: `EventCard` komponenti (turi, sana, joy, bo'sh joylar, yopilgan/tugagan belgisi)
+- [x] feat: `useDebounce` hook'i (qidiruv uchun)
+- [x] feat: filter paneli (qidiruv, turi, holati, faqat kelgusi, saralash), qiymatlar URL query'da saqlanadi
+- [x] feat: `Pagination` komponenti (`count`, `next`, `previous` asosida)
+- [x] feat: tadbirlar ro'yxati sahifasi (yuklanish, xato, bo'sh holatlar)
+- [x] feat: tadbir tafsiloti sahifasi (bo'sh joylar, `capacity = null` → "cheklanmagan", 404 holati)
 
 **Kun yakuni:** mehmon tadbirlarni qidiradi, filtrlaydi, sahifalaydi va tafsilotini ko'radi.
 
