@@ -151,7 +151,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: registrations API funksiyalari (`registerToEvent`, `unregisterFromEvent`, `getMyRegistrations`)
 - [x] feat: `ToastContext` va bildirishnoma komponenti (muvaffaqiyat/xato)
 - [x] feat: yozilish tugmasi holatini aniqlovchi funksiya (mehmon, yozilgan, yopilgan, boshlangan, joy yo'q)
-- [ ] test: yozilish tugmasi holati funksiyasi uchun testlar
+- [x] test: yozilish tugmasi holati funksiyasi uchun testlar
 - [ ] feat: tafsilot sahifasida yozilish/chiqish (biznes xato `detail` ni ko'rsatish, keyin tadbirni qayta yuklash)
 - [ ] feat: "Mening tadbirlarim" sahifasi (active/cancelled filtri, paginatsiya, ro'yxatdan chiqish)
 - [ ] feat: profil sahifasi (`first_name`, `last_name`, `phone_number` ni tahrirlash, maydon xatolari)
