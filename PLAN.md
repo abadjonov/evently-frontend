@@ -142,7 +142,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: filter paneli (qidiruv, turi, holati, faqat kelgusi, saralash), qiymatlar URL query'da saqlanadi
 - [x] feat: `Pagination` komponenti (`count`, `next`, `previous` asosida)
 - [x] feat: tadbirlar ro'yxati sahifasi (yuklanish, xato, bo'sh holatlar)
-- [ ] feat: tadbir tafsiloti sahifasi (bo'sh joylar, `capacity = null` → "cheklanmagan", 404 holati)
+- [x] feat: tadbir tafsiloti sahifasi (bo'sh joylar, `capacity = null` → "cheklanmagan", 404 holati)
 
 **Kun yakuni:** mehmon tadbirlarni qidiradi, filtrlaydi, sahifalaydi va tafsilotini ko'radi.
 
