@@ -168,7 +168,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: `EventForm` komponenti (yaratish va tahrirlash uchun umumiy, backend maydon xatolari bilan)
 - [x] feat: tadbir yaratish sahifasi
 - [x] feat: tadbirni tahrirlash sahifasi (faqat o'zgargan maydonlar PATCH qilinadi, `capacity_too_low` xatosi)
-- [ ] feat: `ConfirmDialog` komponenti (o'chirish va yopishni tasdiqlash)
+- [x] feat: `ConfirmDialog` komponenti (o'chirish va yopishni tasdiqlash)
 - [ ] feat: admin tadbirlar sahifasi (kompyuterda jadval, mobilda kartochkalar; tahrirlash, yopish, o'chirish, qatnashuvchilar)
 - [ ] feat: qatnashuvchilar sahifasi (paginatsiya, bo'sh holat, 403/404)
 - [ ] feat: tadbir tafsiloti sahifasida admin tugmalari
