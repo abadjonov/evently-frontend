@@ -13,7 +13,7 @@ function cleanParams(params?: EventListParams): EventListParams | undefined {
   if (!params) return undefined
 
   const cleaned: EventListParams = {}
-  if (params.page !== undefined) cleaned.page = params.page
+  if (params.page !== undefined && params.page > 1) cleaned.page = params.page
   if (params.search?.trim()) cleaned.search = params.search.trim()
   if (params.event_type) cleaned.event_type = params.event_type
   if (params.status) cleaned.status = params.status
