@@ -40,8 +40,8 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
       const parsed = parseApiError(err)
       setActionError(parsed.message)
       toast.error(parsed.message)
-      // Biznes xatoda (masalan, oxirgi joy band bo'lgan yoki tadbir yopilgan) serverdagi eng yangi holatni olamiz
-      if (parsed.kind === 'business') {
+      // Biznes xato yoki tadbir o'chirilgan (404) bo'lsa serverdagi eng yangi holatni olamiz
+      if (parsed.kind === 'business' || parsed.kind === 'not_found') {
         await onUpdated()
       }
     } finally {

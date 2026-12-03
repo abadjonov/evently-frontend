@@ -64,7 +64,22 @@ describe('parseApiError', () => {
     expect(result.kind).toBe('validation')
     if (result.kind !== 'validation') return
     expect(result.fieldErrors).toEqual({})
+    expect(result.generalError).toBe('Parollar mos emas.')
     expect(result.message).toBe('Parollar mos emas.')
+  })
+
+  it("maydon xatosi bilan birga kelgan non_field_errors'ni ham saqlab qoladi", () => {
+    const error = httpError(400, {
+      email: ['Bu email band.'],
+      non_field_errors: ['Umumiy xato.'],
+    })
+
+    const result = parseApiError(error)
+
+    expect(result.kind).toBe('validation')
+    if (result.kind !== 'validation') return
+    expect(result.fieldErrors).toEqual({ email: ['Bu email band.'] })
+    expect(result.generalError).toBe('Umumiy xato.')
   })
 
   it("code'siz detail ni umumiy message ga chiqaradi", () => {

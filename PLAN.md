@@ -179,7 +179,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 - [x] style: barcha sahifalarni mobil (360px) va kompyuter (1280px) o'lchamlarida tekshirib tuzatish
 - [x] fix: `check-api` workflow bo'yicha `src/api/` ni schema.yml bilan solishtirib, topilgan farqlarni tuzatish
-- [ ] fix: barcha sahifalarda 400/401/403/404 va tarmoq xatolarini ko'rsatishni tekshirib tuzatish
+- [x] fix: barcha sahifalarda 400/401/403/404 va tarmoq xatolarini ko'rsatishni tekshirib tuzatish
 - [ ] refactor: 150 qatordan oshgan komponentlarni bo'lish
 - [ ] chore: ishlatilmaydigan kod va kutubxonalarni olib tashlash
 - [ ] test: yetishmayotgan testlarni qo'shish (yozilish oqimi, `ProtectedRoute`/`AdminRoute`)

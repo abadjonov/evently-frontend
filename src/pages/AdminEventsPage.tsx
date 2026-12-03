@@ -1,11 +1,12 @@
 import axios from 'axios'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { parseApiError } from '../api/errors'
+import { parseApiError, type ApiError } from '../api/errors'
 import * as eventsApi from '../api/events'
 import { AdminEventsTable } from '../components/AdminEventsTable'
 import { EventFilters } from '../components/EventFilters'
 import { Pagination } from '../components/Pagination'
+import { Button } from '../components/ui/Button'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorMessage } from '../components/ui/ErrorMessage'
@@ -26,7 +27,7 @@ export function AdminEventsPage() {
 
   const [data, setData] = useState<Paginated<EventList> | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<ApiError | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null)
   const [isMutating, setIsMutating] = useState(false)
@@ -42,7 +43,7 @@ export function AdminEventsPage() {
         if (active) setData(result)
       } catch (err) {
         if (!active || axios.isCancel(err)) return
-        setError(parseApiError(err).message)
+        setError(parseApiError(err))
       } finally {
         if (active) setIsLoading(false)
       }
@@ -110,8 +111,14 @@ export function AdminEventsPage() {
 
       {isLoading ? (
         <Spinner centered label="Tadbirlar yuklanmoqda..." />
+      ) : error?.kind === 'not_found' && page > 1 ? (
+        <EmptyState
+          title="Bu sahifa topilmadi"
+          description="Tanlangan sahifa raqami mavjud emas."
+          action={<Button variant="secondary" onClick={() => handlePageChange(1)}>1-sahifaga qaytish</Button>}
+        />
       ) : error ? (
-        <ErrorMessage message={error} onRetry={() => setReloadKey((k) => k + 1)} />
+        <ErrorMessage message={error.message} onRetry={() => setReloadKey((k) => k + 1)} />
       ) : !data || data.results.length === 0 ? (
         <EmptyState
           title="Tadbirlar topilmadi"

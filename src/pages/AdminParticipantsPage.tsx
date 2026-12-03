@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { parseApiError } from '../api/errors'
 import * as eventsApi from '../api/events'
 import { Pagination } from '../components/Pagination'
+import { Button } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorMessage } from '../components/ui/ErrorMessage'
 import { Spinner } from '../components/ui/Spinner'
@@ -20,7 +21,7 @@ export function AdminParticipantsPage() {
   const [eventTitle, setEventTitle] = useState<string | null>(null)
   const [data, setData] = useState<Paginated<Participant> | null>(null)
   const [isLoading, setIsLoading] = useState(isValidId)
-  const [errorKind, setErrorKind] = useState<'not_found' | 'forbidden' | 'other' | null>(null)
+  const [errorKind, setErrorKind] = useState<'not_found' | 'page_not_found' | 'forbidden' | 'other' | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
 
@@ -43,8 +44,9 @@ export function AdminParticipantsPage() {
         if (participantsResult.status === 'rejected') {
           if (axios.isCancel(participantsResult.reason)) return
           const parsed = parseApiError(participantsResult.reason)
-          if (parsed.kind === 'not_found') setErrorKind('not_found')
-          else if (parsed.kind === 'forbidden') setErrorKind('forbidden')
+          if (parsed.kind === 'not_found') {
+            setErrorKind(eventResult.status === 'fulfilled' && page > 1 ? 'page_not_found' : 'not_found')
+          } else if (parsed.kind === 'forbidden') setErrorKind('forbidden')
           else { setErrorKind('other'); setErrorMessage(parsed.message) }
           return
         }
@@ -100,6 +102,12 @@ export function AdminParticipantsPage() {
 
       {isLoading ? (
         <Spinner centered label="Qatnashuvchilar yuklanmoqda..." />
+      ) : errorKind === 'page_not_found' ? (
+        <EmptyState
+          title="Bu sahifa topilmadi"
+          description="Tanlangan sahifa raqami mavjud emas."
+          action={<Button variant="secondary" onClick={() => handlePageChange(1)}>1-sahifaga qaytish</Button>}
+        />
       ) : errorKind === 'other' ? (
         <ErrorMessage message={errorMessage ?? 'Ro‘yxatni yuklab bo‘lmadi.'} onRetry={() => setReloadKey((k) => k + 1)} />
       ) : !data || data.results.length === 0 ? (

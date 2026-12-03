@@ -4,7 +4,14 @@ import type { BusinessError } from '../types/api'
 // UI shu bitta tip bilan ishlaydi; axios va backend formatlarini bilishi shart emas
 export type ApiError =
   | { kind: 'business'; status: 400; code: BusinessError['code']; message: string }
-  | { kind: 'validation'; status: 400; fieldErrors: Record<string, string[]>; message: string }
+  | {
+      kind: 'validation'
+      status: 400
+      fieldErrors: Record<string, string[]>
+      // non_field_errors yoki detail kelsa, maydon xatolari bilan birga forma tepasida ham ko'rinishi uchun
+      generalError: string | null
+      message: string
+    }
   | {
       kind: 'unauthorized' | 'forbidden' | 'not_found' | 'server' | 'network' | 'unknown'
       status?: number
@@ -57,11 +64,14 @@ function parseBadRequest(data: unknown): ApiError {
     }
   }
 
+  const generalError = general.length > 0 ? general.join(' ') : null
+
   return {
     kind: 'validation',
     status: 400,
     fieldErrors,
-    message: general.length > 0 ? general.join(' ') : MESSAGES.validation,
+    generalError,
+    message: generalError ?? MESSAGES.validation,
   }
 }
 
