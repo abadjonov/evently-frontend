@@ -171,7 +171,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: `ConfirmDialog` komponenti (o'chirish va yopishni tasdiqlash)
 - [x] feat: admin tadbirlar sahifasi (kompyuterda jadval, mobilda kartochkalar; tahrirlash, yopish, o'chirish, qatnashuvchilar)
 - [x] feat: qatnashuvchilar sahifasi (paginatsiya, bo'sh holat, 403/404)
-- [ ] feat: tadbir tafsiloti sahifasida admin tugmalari
+- [x] feat: tadbir tafsiloti sahifasida admin tugmalari
 
 **Kun yakuni:** admin funksiyalari (A1–A6) to'liq ishlaydi.
 
