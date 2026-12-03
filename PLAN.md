@@ -183,7 +183,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] refactor: 150 qatordan oshgan komponentlarni bo'lish
 - [x] chore: ishlatilmaydigan kod va kutubxonalarni olib tashlash
 - [x] test: yetishmayotgan testlarni qo'shish (yozilish oqimi, `ProtectedRoute`/`AdminRoute`)
-- [ ] docs: README ni yakunlash (sahifalar, rollar, env, buyruqlar, papkalar tuzilmasi)
+- [x] docs: README ni yakunlash (sahifalar, rollar, env, buyruqlar, papkalar tuzilmasi)
 
 **Kun yakuni:** lint, build va testlar toza; TASK.md dagi barcha talablar bajarilgan.
 
