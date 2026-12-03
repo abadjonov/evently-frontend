@@ -3,11 +3,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { parseApiError, type ApiError } from '../api/errors'
 import * as eventsApi from '../api/events'
+import { AdminEventConfirmDialog } from '../components/AdminEventConfirmDialog'
 import { AdminEventsTable } from '../components/AdminEventsTable'
 import { EventFilters } from '../components/EventFilters'
 import { Pagination } from '../components/Pagination'
 import { Button } from '../components/ui/Button'
-import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorMessage } from '../components/ui/ErrorMessage'
 import { Spinner } from '../components/ui/Spinner'
@@ -92,9 +92,6 @@ export function AdminEventsPage() {
     }
   }
 
-  const isClose = pendingAction?.type === 'close'
-  const actionTitle = pendingAction?.event.title ?? ''
-
   return (
     <section className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -136,16 +133,9 @@ export function AdminEventsPage() {
         </>
       )}
 
-      <ConfirmDialog
-        isOpen={pendingAction !== null}
-        title={isClose ? 'Tadbirni yopish' : 'Tadbirni o‘chirish'}
-        description={
-          isClose
-            ? `«${actionTitle}» tadbirini yopmoqchimisiz? Yopilgan tadbirga yangi qatnashuvchilar yozila olmaydi.`
-            : `«${actionTitle}» tadbirini butunlay o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.`
-        }
-        confirmLabel={isClose ? 'Yopish' : 'O‘chirish'}
-        variant={isClose ? 'primary' : 'danger'}
+      <AdminEventConfirmDialog
+        action={pendingAction?.type ?? null}
+        eventTitle={pendingAction?.event.title ?? ''}
         isLoading={isMutating}
         onConfirm={() => void handleConfirmAction()}
         onCancel={() => setPendingAction(null)}

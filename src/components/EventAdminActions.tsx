@@ -5,8 +5,8 @@ import * as eventsApi from '../api/events'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../hooks/useToast'
 import type { EventDetail } from '../types/api'
+import { AdminEventConfirmDialog } from './AdminEventConfirmDialog'
 import { Button } from './ui/Button'
-import { ConfirmDialog } from './ui/ConfirmDialog'
 
 interface EventAdminActionsProps {
   event: EventDetail
@@ -77,16 +77,9 @@ export function EventAdminActions({ event, onChanged }: EventAdminActionsProps) 
         </Button>
       </div>
 
-      <ConfirmDialog
-        isOpen={pending !== null}
-        title={pending === 'close' ? 'Tadbirni yopish' : 'Tadbirni o‘chirish'}
-        description={
-          pending === 'close'
-            ? `«${event.title}» tadbirini yopmoqchimisiz? Yopilgan tadbirga yangi qatnashuvchilar yozila olmaydi.`
-            : `«${event.title}» tadbirini butunlay o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.`
-        }
-        confirmLabel={pending === 'close' ? 'Yopish' : 'O‘chirish'}
-        variant={pending === 'close' ? 'primary' : 'danger'}
+      <AdminEventConfirmDialog
+        action={pending}
+        eventTitle={event.title}
         isLoading={isMutating}
         onConfirm={() => void handleConfirm()}
         onCancel={() => setPending(null)}
