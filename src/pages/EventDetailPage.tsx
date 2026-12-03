@@ -107,16 +107,16 @@ export function EventDetailPage() {
           {event.is_registered && <span className={`${BADGE} bg-emerald-100 text-emerald-800`}>Siz yozilgansiz</span>}
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl">{event.title}</h1>
+        <h1 className="mt-4 break-words text-2xl font-bold text-slate-900 sm:text-3xl">{event.title}</h1>
 
         <dl className="mt-6 grid grid-cols-1 gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
           <div>
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Sana va vaqt</dt>
             <dd className="mt-1 text-sm font-medium text-slate-900">{formatEventRange(event.start_at, event.end_at)}</dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Manzil</dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">{event.location}</dd>
+            <dd className="mt-1 break-words text-sm font-medium text-slate-900">{event.location}</dd>
           </div>
           <div>
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Joylar</dt>
@@ -140,7 +140,7 @@ export function EventDetailPage() {
 
         <div className="mt-6 border-t border-slate-100 pt-6">
           <h2 className="text-base font-semibold text-slate-900">Tadbir haqida</h2>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{event.description}</p>
+          <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-slate-700">{event.description}</p>
         </div>
       </article>
     </section>

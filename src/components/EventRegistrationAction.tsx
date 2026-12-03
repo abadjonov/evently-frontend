@@ -40,8 +40,8 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
       const parsed = parseApiError(err)
       setActionError(parsed.message)
       toast.error(parsed.message)
-      // Biznes xatoda (masalan, oxirgi joy band bo'lgan yoki tadbir yopilgan) serverdagi eng yangi holatni olamiz
-      if (parsed.kind === 'business') {
+      // Biznes xato yoki tadbir o'chirilgan (404) bo'lsa serverdagi eng yangi holatni olamiz
+      if (parsed.kind === 'business' || parsed.kind === 'not_found') {
         await onUpdated()
       }
     } finally {
@@ -56,7 +56,7 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           {state.action === 'register' && (
-            <Button isLoading={isSubmitting} disabled={authLoading} onClick={() => void runAction('register')}>
+            <Button className="w-full sm:w-auto" isLoading={isSubmitting} disabled={authLoading} onClick={() => void runAction('register')}>
               {state.label}
             </Button>
           )}
@@ -64,6 +64,7 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
           {state.action === 'unregister' && (
             <Button
               variant="danger"
+              className="w-full sm:w-auto"
               isLoading={isSubmitting}
               disabled={authLoading}
               onClick={() => void runAction('unregister')}
@@ -74,6 +75,7 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
 
           {state.action === 'login' && (
             <Button
+              className="w-full sm:w-auto"
               disabled={authLoading}
               onClick={() => navigate(`/login?next=${encodeURIComponent(`/events/${event.id}`)}`)}
             >
@@ -82,7 +84,7 @@ export function EventRegistrationAction({ event, onUpdated }: EventRegistrationA
           )}
 
           {state.action === 'disabled' && (
-            <Button variant="secondary" disabled>
+            <Button variant="secondary" className="w-full sm:w-auto" disabled>
               {state.label}
             </Button>
           )}

@@ -84,7 +84,7 @@ export function AdminEventEditPage() {
         toast.error(parsed.message)
       } else if (parsed.kind === 'validation') {
         setFieldErrors(parsed.fieldErrors)
-        if (Object.keys(parsed.fieldErrors).length === 0) setFormError(parsed.message)
+        if (parsed.generalError || Object.keys(parsed.fieldErrors).length === 0) setFormError(parsed.generalError ?? parsed.message)
       } else if (parsed.kind === 'forbidden') {
         toast.error(parsed.message)
         navigate('/403', { replace: true })

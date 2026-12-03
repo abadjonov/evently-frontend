@@ -52,8 +52,8 @@ export function LoginPage() {
         setFormError('Email yoki parol noto‘g‘ri.')
       } else if (parsed.kind === 'validation') {
         setFieldErrors(parsed.fieldErrors)
-        if (Object.keys(parsed.fieldErrors).length === 0) {
-          setFormError(parsed.message)
+        if (parsed.generalError || Object.keys(parsed.fieldErrors).length === 0) {
+          setFormError(parsed.generalError ?? parsed.message)
         }
       } else {
         setFormError(parsed.message)

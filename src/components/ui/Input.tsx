@@ -24,7 +24,7 @@ export function Input({ label, error, hint, id, className = '', ...rest }: Input
         aria-invalid={hasError || undefined}
         aria-describedby={hasError || hint ? messageId : undefined}
         className={[
-          'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-xs transition-colors',
+          'block w-full min-w-0 rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-xs transition-colors',
           'placeholder:text-slate-400 focus:outline-none focus:ring-2',
           'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500',
           hasError

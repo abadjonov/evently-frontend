@@ -39,7 +39,7 @@ export function RegistrationCard({
           )}
         </div>
 
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="break-words text-lg font-semibold text-slate-900">
           <Link to={`/events/${event.id}`} className="hover:text-blue-600">
             {event.title}
           </Link>
@@ -49,7 +49,7 @@ export function RegistrationCard({
           <p>
             <span className="font-medium text-slate-500">Sana:</span> {formatDateTime(event.start_at)}
           </p>
-          <p>
+          <p className="break-words">
             <span className="font-medium text-slate-500">Manzil:</span> {event.location}
           </p>
           <p className="text-xs text-slate-500">
