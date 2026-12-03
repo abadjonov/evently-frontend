@@ -155,7 +155,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: tafsilot sahifasida yozilish/chiqish (biznes xato `detail` ni ko'rsatish, keyin tadbirni qayta yuklash)
 - [x] feat: "Mening tadbirlarim" sahifasi (active/cancelled filtri, paginatsiya, ro'yxatdan chiqish)
 - [x] feat: profil sahifasi (`first_name`, `last_name`, `phone_number` ni tahrirlash, maydon xatolari)
-- [ ] feat: Telegram bog'lash bloki (`POST /telegram/link/` → havolani yangi oynada ochish, yo'riqnoma matni)
+- [x] feat: Telegram bog'lash bloki (`POST /telegram/link/` → havolani yangi oynada ochish, yo'riqnoma matni)
 
 **Kun yakuni:** user funksiyalari (U1–U8) to'liq ishlaydi.
 

@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import * as authApi from '../api/auth'
 import { parseApiError } from '../api/errors'
+import { TelegramLinkCard } from '../components/TelegramLinkCard'
 import { Button } from '../components/ui/Button'
 import { ErrorMessage } from '../components/ui/ErrorMessage'
 import { Input } from '../components/ui/Input'
@@ -124,6 +125,8 @@ export function ProfilePage() {
           </div>
         </form>
       </div>
+
+      <TelegramLinkCard />
     </section>
   )
 }
