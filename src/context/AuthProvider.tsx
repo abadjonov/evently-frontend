@@ -84,6 +84,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
+  const updateUser = useCallback((nextUser: Me) => {
+    setUser(nextUser)
+  }, [])
+
   // useMemo: har renderda yangi obyekt bo'lsa, barcha iste'molchilar keraksiz qayta render bo'ladi
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -93,8 +97,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: user?.role === 'admin',
       login,
       logout,
+      updateUser,
     }),
-    [user, isLoading, login, logout],
+    [user, isLoading, login, logout, updateUser],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>

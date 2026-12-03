@@ -10,6 +10,8 @@ export interface AuthContextValue {
   isAdmin: boolean
   login: (payload: LoginPayload) => Promise<void>
   logout: () => void
+  // Profil PATCH /auth/me/ muvaffaqiyatli bo'lganda header va boshqa joylarni darhol yangilash uchun
+  updateUser: (user: Me) => void
 }
 
 // Komponentdan alohida faylda: oxlint only-export-components qoidasi va Vite hot reload uchun

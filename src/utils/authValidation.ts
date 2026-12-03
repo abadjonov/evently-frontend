@@ -87,3 +87,28 @@ export function buildRegisterPayload(values: RegisterFormValues): RegisterPayloa
 
   return payload
 }
+
+export interface ProfileFormValues {
+  first_name: string
+  last_name: string
+  phone_number: string
+}
+
+export function validateProfile(values: ProfileFormValues): FieldErrors {
+  const errors: FieldErrors = {}
+  const phone = values.phone_number.trim()
+
+  if (values.first_name.trim().length > 150) {
+    errors.first_name = ['Ism 150 ta belgidan oshmasligi kerak.']
+  }
+
+  if (values.last_name.trim().length > 150) {
+    errors.last_name = ['Familiya 150 ta belgidan oshmasligi kerak.']
+  }
+
+  if (phone && !PHONE_PATTERN.test(phone)) {
+    errors.phone_number = ['Telefon raqami +998XXXXXXXXX formatida bo‘lishi kerak.']
+  }
+
+  return errors
+}
