@@ -17,7 +17,7 @@ export function EventCard({ event }: EventCardProps) {
   const isFull = event.capacity !== null && event.available_seats !== null && event.available_seats <= 0
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
+    <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TYPE_BADGE_CLASSES[event.event_type]}`}>
@@ -40,7 +40,7 @@ export function EventCard({ event }: EventCardProps) {
           )}
         </div>
 
-        <h2 className="mt-3 line-clamp-2 text-lg font-semibold text-slate-900">
+        <h2 className="mt-3 line-clamp-2 break-words text-lg font-semibold text-slate-900">
           <Link to={`/events/${event.id}`} className="hover:text-blue-600">
             {event.title}
           </Link>

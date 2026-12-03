@@ -94,9 +94,9 @@ export function ProfilePage() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium text-slate-500">Email (o‘zgartirilmaydi)</p>
-            <p className="text-base font-semibold text-slate-900">{user.email}</p>
+            <p className="break-all text-base font-semibold text-slate-900">{user.email}</p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
             {user.role === 'admin' ? 'Admin' : 'Foydalanuvchi'}

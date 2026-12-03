@@ -131,9 +131,9 @@ export function AdminParticipantsPage() {
 
           <div className="space-y-3 md:hidden">
             {data.results.map((p) => (
-              <article key={p.registration_id} className="space-y-1 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs text-sm">
-                <p className="font-semibold text-slate-900">{p.full_name || '—'}</p>
-                <p className="text-slate-600">{p.email}</p>
+              <article key={p.registration_id} className="space-y-1 rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-xs">
+                <p className="break-words font-semibold text-slate-900">{p.full_name || '—'}</p>
+                <p className="break-all text-slate-600">{p.email}</p>
                 {p.phone_number && <p className="text-slate-600">{p.phone_number}</p>}
                 <p className="text-xs text-slate-500">Yozilgan: {formatDateTime(p.registered_at)}</p>
               </article>

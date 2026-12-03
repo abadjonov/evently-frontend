@@ -37,11 +37,11 @@ function RowActions({
         Tahrirlash
       </Link>
       {event.status === 'open' && (
-        <Button variant="secondary" size="sm" className="!px-2.5 !py-1.5 !text-xs" onClick={() => onRequestClose(event)}>
+        <Button variant="secondary" size="xs" onClick={() => onRequestClose(event)}>
           Yopish
         </Button>
       )}
-      <Button variant="danger" size="sm" className="!px-2.5 !py-1.5 !text-xs" onClick={() => onRequestDelete(event)}>
+      <Button variant="danger" size="xs" onClick={() => onRequestDelete(event)}>
         O‘chirish
       </Button>
     </div>
@@ -118,7 +118,7 @@ export function AdminEventsTable({ events, onRequestClose, onRequestDelete }: Ad
                 </span>
               )}
             </div>
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="break-words font-semibold text-slate-900">
               <Link to={`/events/${event.id}`} className="hover:text-blue-600">
                 {event.title}
               </Link>
