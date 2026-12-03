@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { parseApiError } from '../api/errors'
 import * as eventsApi from '../api/events'
+import { EventAdminActions } from '../components/EventAdminActions'
 import { EventRegistrationAction } from '../components/EventRegistrationAction'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorMessage } from '../components/ui/ErrorMessage'
@@ -93,6 +94,8 @@ export function EventDetailPage() {
       <Link to="/" className="inline-flex items-center text-sm font-medium text-blue-600 hover:underline">
         ← Barcha tadbirlar
       </Link>
+
+      <EventAdminActions event={event} onChanged={refreshEvent} />
 
       <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2">

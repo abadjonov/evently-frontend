@@ -161,17 +161,17 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 
 ## 6-kun — `day-06-admin`: admin funksiyalari
 
-- [ ] feat: admin API funksiyalari (`createEvent`, `updateEvent`, `deleteEvent`, `closeEvent`, `getParticipants`)
-- [ ] feat: `datetime-local` ↔ ISO (`+05:00`) o'girish utiliti
-- [ ] feat: tadbir formasi uchun mijoz tomonidagi validatsiya (title ≤ 200, `end_at > start_at`, yaratishda `start_at` kelajakda, `capacity` bo'sh yoki ≥ 1)
-- [ ] test: sana o'girish va forma validatsiyasi uchun testlar
-- [ ] feat: `EventForm` komponenti (yaratish va tahrirlash uchun umumiy, backend maydon xatolari bilan)
-- [ ] feat: tadbir yaratish sahifasi
-- [ ] feat: tadbirni tahrirlash sahifasi (faqat o'zgargan maydonlar PATCH qilinadi, `capacity_too_low` xatosi)
-- [ ] feat: `ConfirmDialog` komponenti (o'chirish va yopishni tasdiqlash)
-- [ ] feat: admin tadbirlar sahifasi (kompyuterda jadval, mobilda kartochkalar; tahrirlash, yopish, o'chirish, qatnashuvchilar)
-- [ ] feat: qatnashuvchilar sahifasi (paginatsiya, bo'sh holat, 403/404)
-- [ ] feat: tadbir tafsiloti sahifasida admin tugmalari
+- [x] feat: admin API funksiyalari (`createEvent`, `updateEvent`, `deleteEvent`, `closeEvent`, `getParticipants`)
+- [x] feat: `datetime-local` ↔ ISO (`+05:00`) o'girish utiliti
+- [x] feat: tadbir formasi uchun mijoz tomonidagi validatsiya (title ≤ 200, `end_at > start_at`, yaratishda `start_at` kelajakda, `capacity` bo'sh yoki ≥ 1)
+- [x] test: sana o'girish va forma validatsiyasi uchun testlar
+- [x] feat: `EventForm` komponenti (yaratish va tahrirlash uchun umumiy, backend maydon xatolari bilan)
+- [x] feat: tadbir yaratish sahifasi
+- [x] feat: tadbirni tahrirlash sahifasi (faqat o'zgargan maydonlar PATCH qilinadi, `capacity_too_low` xatosi)
+- [x] feat: `ConfirmDialog` komponenti (o'chirish va yopishni tasdiqlash)
+- [x] feat: admin tadbirlar sahifasi (kompyuterda jadval, mobilda kartochkalar; tahrirlash, yopish, o'chirish, qatnashuvchilar)
+- [x] feat: qatnashuvchilar sahifasi (paginatsiya, bo'sh holat, 403/404)
+- [x] feat: tadbir tafsiloti sahifasida admin tugmalari
 
 **Kun yakuni:** admin funksiyalari (A1–A6) to'liq ishlaydi.
 
