@@ -164,7 +164,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] feat: admin API funksiyalari (`createEvent`, `updateEvent`, `deleteEvent`, `closeEvent`, `getParticipants`)
 - [x] feat: `datetime-local` ↔ ISO (`+05:00`) o'girish utiliti
 - [x] feat: tadbir formasi uchun mijoz tomonidagi validatsiya (title ≤ 200, `end_at > start_at`, yaratishda `start_at` kelajakda, `capacity` bo'sh yoki ≥ 1)
-- [ ] test: sana o'girish va forma validatsiyasi uchun testlar
+- [x] test: sana o'girish va forma validatsiyasi uchun testlar
 - [ ] feat: `EventForm` komponenti (yaratish va tahrirlash uchun umumiy, backend maydon xatolari bilan)
 - [ ] feat: tadbir yaratish sahifasi
 - [ ] feat: tadbirni tahrirlash sahifasi (faqat o'zgargan maydonlar PATCH qilinadi, `capacity_too_low` xatosi)

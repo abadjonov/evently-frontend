@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, formatDateTime, formatEventRange, formatTime, isEventStarted } from './date'
+import {
+  dateTimeLocalToIso,
+  formatDate,
+  formatDateTime,
+  formatEventRange,
+  formatTime,
+  isEventStarted,
+  isoToDateTimeLocal,
+} from './date'
 
 const TZ = 'Asia/Tashkent'
 
@@ -37,5 +45,19 @@ describe('date utils', () => {
     expect(isEventStarted('2026-12-05T14:00:00+05:00', now)).toBe(true)
     expect(isEventStarted('2026-12-05T14:00:01+05:00', now)).toBe(false)
     expect(isEventStarted('invalid', now)).toBe(false)
+  })
+
+  it('isoToDateTimeLocal +05:00 va UTC Z sanalarini datetime-local formatiga o‘giradi', () => {
+    expect(isoToDateTimeLocal('2026-12-05T14:00:00+05:00')).toBe('2026-12-05T14:00')
+    expect(isoToDateTimeLocal('2026-12-05T09:00:00Z')).toBe('2026-12-05T14:00')
+    expect(isoToDateTimeLocal('2026-12-05T00:05:00+05:00')).toBe('2026-12-05T00:05')
+    expect(isoToDateTimeLocal('invalid')).toBe('')
+  })
+
+  it('dateTimeLocalToIso +05:00 offset bilan ISO qaytaradi va noto‘g‘ri formatda bo‘sh satr beradi', () => {
+    expect(dateTimeLocalToIso('2026-12-05T14:00')).toBe('2026-12-05T14:00:00+05:00')
+    expect(dateTimeLocalToIso('2026-12-05T14:00:30')).toBe('2026-12-05T14:00:30+05:00')
+    expect(dateTimeLocalToIso('')).toBe('')
+    expect(dateTimeLocalToIso('2026-12-05')).toBe('')
   })
 })
