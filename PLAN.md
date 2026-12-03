@@ -162,7 +162,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 ## 6-kun — `day-06-admin`: admin funksiyalari
 
 - [x] feat: admin API funksiyalari (`createEvent`, `updateEvent`, `deleteEvent`, `closeEvent`, `getParticipants`)
-- [ ] feat: `datetime-local` ↔ ISO (`+05:00`) o'girish utiliti
+- [x] feat: `datetime-local` ↔ ISO (`+05:00`) o'girish utiliti
 - [ ] feat: tadbir formasi uchun mijoz tomonidagi validatsiya (title ≤ 200, `end_at > start_at`, yaratishda `start_at` kelajakda, `capacity` bo'sh yoki ≥ 1)
 - [ ] test: sana o'girish va forma validatsiyasi uchun testlar
 - [ ] feat: `EventForm` komponenti (yaratish va tahrirlash uchun umumiy, backend maydon xatolari bilan)

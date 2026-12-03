@@ -62,3 +62,36 @@ export function isEventStarted(startIso: string, now: Date = new Date()): boolea
   if (!start) return false
   return start.getTime() <= now.getTime()
 }
+
+const DEFAULT_TIMEZONE = 'Asia/Tashkent'
+const DEFAULT_OFFSET = '+05:00'
+const LOCAL_DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/
+
+// Backend ISO sanasini (Z yoki +05:00) <input type="datetime-local"> formatiga (YYYY-MM-DDTHH:mm) o'giradi
+export function isoToDateTimeLocal(iso: string, timeZone: string = DEFAULT_TIMEZONE): string {
+  const date = parseValidDate(iso)
+  if (!date) return ''
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date)
+
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? ''
+  return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}`
+}
+
+// <input type="datetime-local"> qiymatini backend kutadigan +05:00 ISO formatiga o'giradi
+export function dateTimeLocalToIso(localValue: string, offset: string = DEFAULT_OFFSET): string {
+  const trimmed = localValue.trim()
+  if (!LOCAL_DATETIME_PATTERN.test(trimmed)) return ''
+
+  const withSeconds = trimmed.length === 16 ? `${trimmed}:00` : trimmed
+  const iso = `${withSeconds}${offset}`
+  return parseValidDate(iso) ? iso : ''
+}
