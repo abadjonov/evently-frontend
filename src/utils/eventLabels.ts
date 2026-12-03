@@ -1,17 +1,17 @@
 import type { EventStatus, EventType, RegistrationStatus } from '../types/api'
 
-export const EVENT_TYPE_LABELS: Record<EventType, string> = {
+const EVENT_TYPE_LABELS: Record<EventType, string> = {
   seminar: 'Seminar',
   masterclass: 'Master-klass',
   training: 'Trening',
 }
 
-export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
+const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
   open: 'Ochiq',
   closed: 'Yopilgan',
 }
 
-export const REGISTRATION_STATUS_LABELS: Record<RegistrationStatus, string> = {
+const REGISTRATION_STATUS_LABELS: Record<RegistrationStatus, string> = {
   active: 'Faol',
   cancelled: 'Bekor qilingan',
 }

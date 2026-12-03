@@ -9,7 +9,7 @@ const API_URL = (import.meta.env.VITE_API_URL ?? '')
   .replace(/\/api\/v1$/, '')
 
 // Barcha endpointlar /api/v1/ bilan boshlanadi, shuning uchun prefiks shu yerda bir marta qo'shiladi
-export const API_BASE_URL = `${API_URL}/api/v1`
+const API_BASE_URL = `${API_URL}/api/v1`
 
 // Bu ochiq auth endpointlariga eski Bearer token yuborilsa DRF SimpleJWT 401 bilan rad etadi
 const PUBLIC_AUTH_URLS = ['/auth/login/', '/auth/register/', '/auth/token/refresh/']

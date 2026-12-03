@@ -181,7 +181,7 @@ Biznes kodlar: `event_closed`, `event_started`, `already_registered`, `event_ful
 - [x] fix: `check-api` workflow bo'yicha `src/api/` ni schema.yml bilan solishtirib, topilgan farqlarni tuzatish
 - [x] fix: barcha sahifalarda 400/401/403/404 va tarmoq xatolarini ko'rsatishni tekshirib tuzatish
 - [x] refactor: 150 qatordan oshgan komponentlarni bo'lish
-- [ ] chore: ishlatilmaydigan kod va kutubxonalarni olib tashlash
+- [x] chore: ishlatilmaydigan kod va kutubxonalarni olib tashlash
 - [ ] test: yetishmayotgan testlarni qo'shish (yozilish oqimi, `ProtectedRoute`/`AdminRoute`)
 - [ ] docs: README ni yakunlash (sahifalar, rollar, env, buyruqlar, papkalar tuzilmasi)
 
